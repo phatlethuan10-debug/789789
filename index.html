@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM-Baking Handbook - AI Integrated</title>
+    <style>
+        /* --- GIAO DIỆN TỔNG THỂ --- */
+        html, body { margin: 0; padding: 0; width: 100%; min-height: 100vh; background: #222; overflow-x: hidden; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.postimg.cc/jSndvpGL/fresh-baking-ingredients-rustic-wooden-table-wooden-table-displays-essential-baking-ingredients-incl.jpg');
+            background-size: cover; background-attachment: fixed; background-position: center;
+            display: flex; flex-direction: column; align-items: center; color: white; padding-bottom: 100px;
+        }
+
+        .header-section { text-align: center; padding: 50px 20px; width: 90%; max-width: 1000px; }
+        h1 { font-size: clamp(2rem, 7vw, 3.5rem); text-shadow: 4px 4px 20px rgba(0,0,0,0.9); margin: 0; color: #f3e5f5; }
+        .subtitle { font-size: 1.1rem; color: #d7ccc8; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; margin-top: 15px; }
+
+        /* --- KHUNG CHÍNH --- */
+        .content-card {
+            background: rgba(255, 255, 255, 0.98); color: #222; padding: 40px; border-radius: 40px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.7); width: 92%; max-width: 950px;
+            border: 10px double #6f4e37; margin-top: 20px; box-sizing: border-box;
+        }
+        h2 { color: #6f4e37; border-bottom: 5px solid #d7ccc8; margin-bottom: 40px; font-size: 1.8rem; text-align: center; text-transform: uppercase; }
+
+        .step-wrapper { display: flex; flex-direction: column; gap: 45px; }
+        .video-link { text-decoration: none; color: inherit; display: block; }
+
+        .process-step { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 25px; }
+        .step-reverse { flex-direction: row-reverse; }
+
+        .video-container {
+            display: flex; align-items: center; background: #fff; padding: 25px; border: 4px solid #6f4e37;
+            box-shadow: 10px 10px 0px #d7ccc8; flex: 1; border-radius: 30px; transition: 0.4s all; cursor: pointer;
+        }
+        .video-container:hover { transform: translateY(-10px) scale(1.02); box-shadow: 20px 20px 30px rgba(0,0,0,0.2); background: #fffaf5; }
+
+        .qr-box { flex: 0 0 140px; height: 140px; border: 2px solid #6f4e37; border-radius: 18px; overflow: hidden; }
+        .qr-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .video-text { flex: 1; padding: 0 25px; }
+        .video-text h3 { margin: 0 0 8px 0; color: #6f4e37; font-size: 1.5rem; text-transform: uppercase; border-bottom: 2px solid #eee; display: inline-block; }
+        .ingredients-box { background: #efebe9; padding: 10px 15px; border-radius: 12px; margin: 10px 0; border-left: 5px solid #6f4e37; font-size: 0.95rem; font-weight: bold; color: #5d4037; }
+        .stem-note { font-size: 0.9rem; color: #795548; font-style: italic; }
+
+        .food-icon-box { font-size: 4.5rem; width: 110px; text-align: center; }
+
+        /* --- FLOATING BUTTONS --- */
+        .floating-group { position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 2000; }
+        .fb-btn { width: 65px; height: 65px; background: #1877F2; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-size: 32px; font-weight: bold; box-shadow: 0 8px 25px rgba(0,0,0,0.4); border: 3px solid white; transition: 0.3s; }
+        #bot-bubble-btn { width: 65px; height: 65px; background: #6f4e37; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; cursor: pointer; border: 3px solid white; box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
+
+        /* --- CHATBOT WINDOW --- */
+        #bot-window { position: fixed; bottom: 110px; right: 30px; width: 360px; height: 500px; background: white; border-radius: 25px; display: none; flex-direction: column; border: 3px solid #6f4e37; z-index: 2001; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .chat-header { background: #6f4e37; color: white; padding: 15px 20px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        .chat-content { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #fdfaf8; }
+        .msg { padding: 10px 14px; border-radius: 18px; font-size: 0.9rem; line-height: 1.4; max-width: 85%; word-wrap: break-word; }
+        .bot-msg { background: #efebe9; color: #4e342e; align-self: flex-start; border-bottom-left-radius: 2px; }
+        .user-msg { background: #6f4e37; color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+        .input-area { display: flex; padding: 12px; background: white; border-top: 1px solid #eee; }
+        .input-area input { flex: 1; border: 1px solid #ddd; padding: 10px 15px; border-radius: 25px; outline: none; }
+        .input-area button { background: #6f4e37; color: white; border: none; padding: 0 15px; border-radius: 20px; margin-left: 8px; cursor: pointer; }
+
+        @media (max-width: 768px) { .process-step, .step-reverse { flex-direction: column; } .food-icon-box { display: none; } #bot-window { width: 90%; right: 5%; } }
+    </style>
+</head>
+<body>
+
+    <div class="header-section">
+        <h1>STEM-Baking Handbook</h1>
+        <div class="subtitle">Bấm vào khung để xem Video thực tế</div>
+    </div>
+
+    <div class="content-card">
+        <h2>Hành Trình Khám Phá Lý Thuyết STEM</h2>
+        <div class="step-wrapper">
+            <a href="https://drive.google.com/file/d/19vkJJLCmHWzA5kuo7CF0Y62HR2XqTKgU/view?usp=sharing" target="_blank" class="video-link">
+                <div class="process-step">
+                    <div class="video-container">
+                        <div class="qr-box"><img src="https://i.postimg.cc/3xpH2T1J/11111.jpg" alt="Flan"></div>
+                        <div class="video-text">
+                            <h3>1. Bánh Flan</h3>
+                            <div class="ingredients-box">Trứng gà, Sữa tươi.</div>
+                            <div class="stem-note">🔬 STEM: Sự đông tụ Protein.</div>
+                        </div>
+                    </div>
+                    <div class="food-icon-box">🍮</div>
+                </div>
+            </a>
+
+            <a href="https://drive.google.com/file/d/1hukoJSM5ITy4BSfWZM62HDAemj0ddxw8/view?usp=sharing" target="_blank" class="video-link">
+                <div class="process-step step-reverse">
+                    <div class="video-container">
+                        <div class="qr-box"><img src="https://i.postimg.cc/6Qbxc98r/IMG-20260224-165446.png" alt="Sữa chiên"></div>
+                        <div class="video-text">
+                            <h3>2. Sữa Tươi Chiên</h3>
+                            <div class="ingredients-box">Sữa tươi, Bột ngô, Bột xù.</div>
+                            <div class="stem-note">🔬 STEM: Quá trình hồ hóa tinh bột.</div>
+                        </div>
+                    </div>
+                    <div class="food-icon-box">🧈</div>
+                </div>
+            </a>
+
+            <a href="https://drive.google.com/file/d/11PbCtNN0oDrxZcT_kLteMMIT6XmrH6hz/view?usp=sharing" target="_blank" class="video-link">
+                <div class="process-step">
+                    <div class="video-container">
+                        <div class="qr-box"><img src="https://i.postimg.cc/kXNM6N30/banh-bong-lan-pho-mai-nhat-ban-(1).jpg" alt="Bông lan"></div>
+                        <div class="video-text">
+                            <h3>3. Bánh Bông Lan</h3>
+                            <div class="ingredients-box">Trứng, Bột mì, Đường.</div>
+                            <div class="stem-note">🔬 STEM: Cấu trúc bọt khí bền vững.</div>
+                        </div>
+                    </div>
+                    <div class="food-icon-box">🍞</div>
+                </div>
+            </a>
+
+            <a href="https://drive.google.com/file/d/10dVuMM2OA7479cCQ_M-jqIYjDYeYCF3Z/view?usp=sharing" target="_blank" class="video-link">
+                <div class="process-step step-reverse">
+                    <div class="video-container">
+                        <div class="qr-box"><img src="https://i.postimg.cc/7LNT3CGY/6130988-sot-dau-trung.png" alt="Bơ"></div>
+                        <div class="video-text">
+                            <h3>4. Dầu bơ trứng</h3>
+                            <div class="ingredients-box">Lòng đỏ trứng, Dầu ăn.</div>
+                            <div class="stem-note">🔬 STEM: Hiện tượng Nhũ hóa (Emulsification).</div>
+                        </div>
+                    </div>
+                    <div class="food-icon-box">🥣</div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="floating-group">
+        <a href="https://www.facebook.com/le.tienn.389884" target="_blank" class="fb-btn">f</a>
+        <div id="bot-bubble-btn" onclick="toggleBot()">💬</div>
+    </div>
+
+    <div id="bot-window">
+        <div class="chat-header"><span>Baking AI Expert</span><span onclick="toggleBot()" style="cursor:pointer">✖</span></div>
+        <div id="bot-content" class="chat-content">
+            <div class="msg bot-msg">Chào bạn! Tôi là trợ lý AI chuyên về STEM Baking. Bạn cần giải đáp gì về 4 món bánh trong sổ tay này không?</div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="bot-input" placeholder="Hỏi AI về làm bánh...">
+            <button id="send-btn" onclick="sendToBot()">Gửi</button>
+        </div>
+    </div>
+
+    <script>
+        const API_KEY = "AIzaSyDH7BPbPwiDBY4Rt8EXVRv5Rzz0B-4YXpw";
+
+        function toggleBot() {
+            const win = document.getElementById('bot-window');
+            win.style.display = (win.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        async function sendToBot() {
+            const input = document.getElementById('bot-input');
+            const content = document.getElementById('bot-content');
+            const btn = document.getElementById('send-btn');
+            const userText = input.value.trim();
+
+            if (!userText) return;
+
+            // Hiển thị tin nhắn user
+            content.innerHTML += `<div class="msg user-msg">${userText}</div>`;
+            input.value = "";
+            content.scrollTop = content.scrollHeight;
+
+            // Hiệu ứng loading
+            btn.disabled = true;
+            const loadingId = "loading-" + Date.now();
+            content.innerHTML += `<div class="msg bot-msg" id="${loadingId}">... AI đang suy nghĩ ...</div>`;
+            content.scrollTop = content.scrollHeight;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: `Bạn là chuyên gia về STEM Baking cho dự án Handbook gồm 4 món: Bánh Flan, Sữa tươi chiên, Bánh bông lan, Dầu bơ trứng. Hãy trả lời câu hỏi sau một cách chuyên nghiệp, ngắn gọn và có kiến thức khoa học thực phẩm: ${userText}` }]
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                const aiResponse = data.candidates[0].content.parts[0].text;
+                document.getElementById(loadingId).innerText = aiResponse;
+
+            } catch (error) {
+                document.getElementById(loadingId).innerText = "Lỗi kết nối AI. Hãy thử lại sau nhé!";
+            } finally {
+                btn.disabled = false;
+                content.scrollTop = content.scrollHeight;
+            }
+        }
+
+        document.getElementById('bot-input').addEventListener("keypress", (e) => { if(e.key === "Enter") sendToBot(); });
+    </script>
+</body>
+</html>
